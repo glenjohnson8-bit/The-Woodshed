@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Woodshed</title>
+<meta name="description" content="The Woodshed: a free music theory, ear training and songwriting game for bass and guitar players.">
+<meta property="og:title" content="The Woodshed">
+<meta property="og:description" content="A free music theory, ear training and songwriting game for bass and guitar players.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Patrick+Hand&family=Righteous&family=Shrikhand&family=Space+Mono:wght@400;700&family=Special+Elite&display=swap">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f2efe8;--ink:#1d2233;--card:#fff;--line:#c9c3b6;--acc:#3346a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12141f;--ink:#eceef8;--card:#1e2233;--line:#3a4060;--acc:#9aaaff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12141f;--ink:#eceef8;--card:#1e2233;--line:#3a4060;--acc:#9aaaff}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:color-mix(in srgb,var(--acc) 12%,var(--bg));transition:background .3s;color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px}
+h1{margin:0 0 10px;padding:18px 16px;font-family:Georgia,serif;color:#fff;border-radius:16px;background:linear-gradient(120deg,var(--acc) 55%,var(--acc2,#d98a1f))}
+#lv{border:2px solid var(--acc);font-weight:700}
+.dots{display:flex;gap:5px;margin:8px 0 4px}.dots i{flex:1;height:10px;border-radius:5px;background:var(--line)}.dots .y{background:#23a065}.dots .n{background:#d93f4c}
+#opts button{border-left:10px solid #3d6fd6;font-weight:600}#opts button:nth-child(2){border-left-color:#d98a1f}#opts button:nth-child(3){border-left-color:#a83b8f}#opts button:nth-child(4){border-left-color:#0e9384}
+#hear svg{display:block;background:var(--card);border-top:5px solid var(--acc);border-radius:10px;padding:6px}
+select,button{font:inherit;width:100%;padding:12px;margin:4px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+button.play{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#opts button.ok{background:#1d7a4c;border-color:#1d7a4c;color:#fff}#opts button.no{background:#b92f3c;border-color:#b92f3c;color:#fff}
+#q{font-size:1.25rem;font-weight:700;margin:12px 0}
+details,#why{background:var(--card);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.xp{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.xp i{display:block;height:100%;background:var(--acc2);transition:width .4s}
+#hud{font-weight:700;font-size:.95rem;margin-bottom:6px}
+#banner{background:#ffd666;color:#231a00;font-weight:700;padding:8px 12px;border-radius:10px;margin:6px 0;transform:rotate(-1deg)}#banner:empty{display:none}
+.fly{position:fixed;bottom:25%;font-size:2rem;pointer-events:none;color:var(--acc);animation:fly 1.1s ease-out forwards}@keyframes fly{to{transform:translateY(-45vh) rotate(40deg);opacity:0}}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@media(prefers-reduced-motion:reduce){.fly{display:none}.shake{animation:none}#banner{transform:none}}
+#why:empty{display:none}
+
+html,body{overflow-x:clip}body{background-attachment:fixed}
+#score,#hud,#hear>p,#hear>div{background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:8px;padding:4px 8px}#hear>p{margin:8px 0}
+h1,#q{text-wrap:balance}
+/* gig poster */
+.poster body{background-image:radial-gradient(color-mix(in srgb,var(--acc) 20%,transparent) 18%,transparent 20%);background-size:18px 18px}
+.poster h1{font-family:Bungee,Impact,sans-serif;border-radius:0;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--acc2)}
+.poster button,.poster select{border-radius:0;border:2px solid var(--ink)}.poster #opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.poster #q{background:var(--card);padding:10px;border:2px solid var(--ink)}
+/* lyric notebook */
+.paper body{background-image:linear-gradient(90deg,transparent 30px,#d9566a66 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--acc) 28%,transparent) 27px 28px)}
+.paper h1{font-family:'Special Elite',monospace;background:none;color:var(--ink);border-radius:0;border-bottom:4px double var(--acc)}
+.paper #q{font-family:'Special Elite',monospace}.paper button,.paper select{border-radius:3px}.paper #opts button{border:2px dashed var(--acc);text-align:left;padding-left:18px}.paper #opts div button{text-align:center;padding-left:0!important}
+/* neon club */
+:root.neon{color-scheme:dark;--bg:#0c0a1a;--ink:#f3f0ff;--card:#17132e;--line:#4b4380}
+.neon body{background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--acc) 60%,var(--bg)),var(--bg) 60%) fixed}
+.neon h1{font-family:Righteous,sans-serif;text-align:center;background:none;border:2px solid var(--acc2);color:var(--acc2);box-shadow:0 0 18px var(--acc2),inset 0 0 14px color-mix(in srgb,var(--acc2) 40%,transparent)}
+.neon #opts button{border:1.5px solid var(--acc2);border-radius:999px}
+/* vinyl sleeve */
+.vinyl body{background-image:repeating-radial-gradient(circle at 100% 0,color-mix(in srgb,var(--acc) 26%,transparent) 0 2px,transparent 2px 14px)}
+.vinyl h1{font-family:Righteous,sans-serif;border-radius:999px;text-align:center}
+.vinyl button,.vinyl select{border-radius:999px}.vinyl #opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vinyl #opts button{border:3px solid var(--acc)}
+/* blueprint */
+.blue body{background-image:linear-gradient(color-mix(in srgb,var(--acc) 20%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--acc) 20%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.blue h1{font-family:'Space Mono',monospace;border-radius:4px;background:var(--acc)}.blue #q{font-family:'Space Mono',monospace;font-size:1.1rem}
+.blue button,.blue select{border-radius:4px}.blue #opts button{border:2px solid var(--acc)}
+/* chalkboard */
+:root.chalk{color-scheme:dark;--bg:#1f3a30;--ink:#f6f4e6;--card:#28493d;--line:#6d8f80}
+.chalk body{background:var(--bg)}
+.chalk h1{font-family:'Patrick Hand',cursive;font-size:2.4rem;background:none;color:var(--acc2);padding:4px;border-radius:0;border-bottom:3px dashed var(--ink)}
+.chalk #q{font-family:'Patrick Hand',cursive;font-size:1.55rem}.chalk #opts button{border:2px solid var(--ink);border-radius:18px 6px 16px 8px;font-family:'Patrick Hand',cursive;font-size:1.2rem}
+/* festival sunset */
+.sunset body{background-image:repeating-conic-gradient(from 0deg at 50% 100%,color-mix(in srgb,var(--acc2) 18%,transparent) 0 9deg,transparent 9deg 18deg)}
+.sunset h1{font-family:Shrikhand,Georgia,serif;font-size:2.2rem;border-radius:26px 26px 0 0;text-align:right}.sunset button,.sunset select{border-radius:18px}
+#opts button.ok{background:#1d7a4c!important;border-color:#1d7a4c!important}#opts button.no{background:#b92f3c!important;border-color:#b92f3c!important}
+.in0{animation:in0 .4s}.in1{animation:in1 .4s}.in2{animation:in2 .4s}@keyframes in0{from{transform:translateX(60px);opacity:0}}@keyframes in1{from{transform:scale(.85);opacity:0}}@keyframes in2{from{transform:rotate(-4deg) translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.in0,.in1,.in2{animation:none}.poster h1{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>The Woodshed</h1>
+<div id="hud"></div>
+<button id="gig" class="play">🎸 Play a gig: 10 surprise questions</button>
+<select id="lv" aria-label="Stage"></select>
+<div id="banner" aria-live="polite"></div>
+<div id="score"></div>
+<details><summary>Quick lesson</summary><p id="lesson"></p></details>
+<div id="q" aria-live="polite"></div>
+<div id="hear"></div>
+<div id="opts"></div>
+<div id="next"></div>
+<div id="why" aria-live="polite"></div>
+<details><summary>Trophy shelf</summary><div id="shelf"></div></details>
+</main>
+<script>
+const $=i=>document.getElementById(i),R=a=>a[Math.random()*a.length|0],mix=a=>a.sort(()=>Math.random()-.5);
+const L7='CDEFGAB',ST=[0,2,4,5,7,9,11];
+const val=n=>(ST[L7.indexOf(n[0])]+(n.includes('♯')?1:n.includes('♭')?-1:0)+12)%12;
+function spell(root,deg,semi){const l=(L7.indexOf(root[0])+deg-1)%7,x=(val(root)+semi-ST[l]+24+6)%12-6;return L7[l]+(x>0?'♯':'♭').repeat(Math.abs(x))}
+const four=(a,pool)=>mix([a,...mix([...new Set(pool)].filter(x=>x!==a)).slice(0,3)]);
+const IV=[['minor 2nd',2,1,'Jaws theme'],['major 2nd',2,2,'Happy Birthday, first step up'],['minor 3rd',3,3,'Smoke on the Water, first two notes'],['major 3rd',3,4,'When the Saints, first two notes'],['perfect 4th',4,5,'Amazing Grace, first two notes'],['perfect 5th',5,7,'Twinkle Twinkle, first leap'],['major 6th',6,9,'My Bonnie, first leap'],['minor 7th',7,10,'Somewhere (West Side Story), first leap'],['octave',8,12,'Somewhere Over the Rainbow, first leap']];
+const CH={'major':[0,4,7],'minor':[0,3,7],'7':[0,4,7,10],'maj7':[0,4,7,11],'m7':[0,3,7,10],'m7♭5':[0,3,6,10]};
+const chordNotes=(r,t)=>CH[t].map((s,i)=>spell(r,[1,3,5,7][i],s));
+const midi=(r,t)=>{const b=48+val(r);return[b-12,...CH[t].map(s=>b+s)]};
+const KEYS=['C','F','G','B♭'],QU=['maj7','m7','m7','maj7','7','m7','m7♭5'],RN=['I','ii','iii','IV','V','vi','vii'];
+const dia=(k,i)=>spell(k,i+1,ST[i])+QU[i];
+function interval(ear){const r=R(['C','F','G','B♭','D','A','E']),v=R(IV),n=spell(r,v[1],v[2]),b=48+val(r);
+return ear?{q:'Listen. What interval is it?',snd:[[b],[b+v[2]]],a:v[0],o:four(v[0],IV.map(x=>x[0])),why:`${r} up to ${n}. Think: ${v[3]}.`}
+:{q:`What is a ${v[0]} above ${r}?`,a:n,o:four(n,IV.map(x=>spell(r,x[1],x[2]))),why:`${v[2]} frets above ${r}. It sounds like ${v[3]}.`}}
+function spelling(){const [r,t,ex]=R([['C','major',''],['A','minor',''],['G','major',''],['E','minor',''],['D','m7','the ii chord in C'],['G','7','the V chord in C'],['C','maj7','the I chord in C'],['C','m7','bar 1 of Autumn Leaves'],['F','7','bar 2 of Autumn Leaves'],['B♭','maj7','bar 3 of Autumn Leaves']]);
+const a=chordNotes(r,t).join(' '),o=Object.keys(CH).map(x=>chordNotes(r,x).join(' '));
+return{q:`Which notes are in ${r} ${t}?`,a,o:four(a,o),snd:[midi(r,t)],why:`Root, 3rd, 5th${CH[t].length>3?', 7th':''}: ${a}.${ex?' This is '+ex+'.':''}`}}
+function quality(){const r=R(['C','D','E','F','G','A']),names={major:'major',minor:'minor','7':'dominant 7',maj7:'major 7',m7:'minor 7'},t=R(Object.keys(names)),a=names[t];
+return{q:'Listen. What kind of chord is it?',snd:[midi(r,t)],a,o:four(a,Object.values(names)),why:{major:'Bright and settled.',minor:'Darker, with a flat 3rd.','7':'Restless. It wants to move on.',maj7:'Dreamy and at rest.',m7:'Mellow and soft.'}[t]}}
+function keys(){const k=R(KEYS),i=R([0,1,2,3,4,5]),a=dia(k,i);
+return{q:`In the key of ${k} major, what is the ${RN[i]} chord?`,a,o:four(a,[0,1,2,3,4,5,6].map(j=>dia(k,j)).concat(spell(k,i+1,ST[i])+'7',spell(k,i+1,ST[i])+'m7')),why:`${k} major chords: ${[0,1,2,3,4,5,6].map(j=>dia(k,j)).join(', ')}.`}}
+function progress(){const P={'I – IV – V – I':[0,3,4,0],'ii – V – I':[1,4,0],'I – V – vi – IV':[0,4,5,3],'I – vi – IV – V':[0,5,3,4],'I – IV – I – V':[0,3,0,4],'vi – IV – I – V':[5,3,0,4],'I – iii – IV – V':[0,2,3,4]},eg={'I – IV – V – I':'the backbone of blues and early rock','ii – V – I':'Autumn Leaves opens this way (Cm7 F7 B♭maj7)','I – V – vi – IV':'Let It Be','I – vi – IV – V':'Stand By Me','I – IV – I – V':'a common country and folk turnaround','vi – IV – I – V':'the pop loop that starts on the minor','I – iii – IV – V':'a step-by-step climb to V'};
+const a=R(Object.keys(P)),k=R(KEYS),b=48+val(k);
+return{q:'Listen. Which progression is it?',snd:P[a].map(i=>{const r=b+ST[i],t=i===1||i===2||i===5?[0,3,7]:[0,4,7];return[r-12,...t.map(s=>r+s)]}),a,o:four(a,Object.keys(P)),why:`In ${k}. Example: ${eg[a]}.`}}
+function modes(){const M=R([['Dm7, the ii in C','D Dorian','D E F G A B C'],['G7, the V in C','G Mixolydian','G A B C D E F'],['Cmaj7, the I in C','C Ionian','C D E F G A B'],['Cm7, the ii in Autumn Leaves','C Dorian','C D E♭ F G A B♭'],['F7, the V in Autumn Leaves','F Mixolydian','F G A B♭ C D E♭'],['Am7, the vi in C','A Aeolian','A B C D E F G'],['Fmaj7, the IV in C','F Lydian','F G A B C D E']]),r=M[1].split(' ')[0];
+return{q:`Which mode fits ${M[0]}?`,a:M[1],o:mix(['Ionian','Dorian','Mixolydian','Lydian','Aeolian'].map(x=>r+' '+x).filter(x=>x!==M[1])).slice(0,3).concat(M[1]).sort(),why:`${M[1]}: ${M[2]}. Same notes as the parent key, starting on the chord’s root.`}}
+function bass(){const k=R(KEYS),i=R([0,1,3,4,5]),b=48+val(k),ch=j=>{const r=b+ST[j];return[r-12,...(j===1||j===5?[0,3,7]:[0,4,7]).map(s=>r+s)]};
+const name=j=>`${RN[j]} (${spell(k,j+1,ST[j])})`;
+return{q:`Key of ${k}. You hear the I chord, then another. Where did the bass go?`,snd:[ch(0),ch(i)],a:name(i),o:[0,1,3,4,5].map(name),why:'Sing the home note, then sing up the scale until you reach the new bass note. Now try it on a song you love.'}}
+const S=[['1. Build intervals',()=>interval(false),'An interval is the distance between two notes, counted in letters and frets. From C: E is a major 3rd (4 frets), G a perfect 5th (7), B♭ a minor 7th (10).'],
+['2. Hear intervals',()=>interval(true),'Link each sound to the start of a tune you know. Sing it back before you answer.'],
+['3. Spell chords',spelling,'Stack every other letter. C E G is C major. Lower the 3rd for minor. Add a 7th: Cmaj7 has B, C7 has B♭. You already walk roots, 3rds and 5ths, so add the 7th.'],
+['4. Hear chord types',quality,'Listen for the 3rd first (bright or dark), then whether a 7th adds tension.'],
+['5. Chords in a key',keys,'Each note of a major scale grows its own chord: Imaj7, iim7, iiim7, IVmaj7, V7, vim7, viim7♭5.'],
+['6. Hear progressions',progress,'Follow the bass. V pulls home to I.'],
+['7. Modes',modes,'A mode is a key’s scale started on a different note. Over ii use Dorian, over V Mixolydian, over I Ionian.'],
+['8. Find the bass by ear',bass,'The first step in working out a song: find home, then hear where the bass moves.'],
+['9. A Space Between by Glen Johnson',song,'This stage uses the chords of A Space Between, an original song by Glen Johnson. The verse and chorus move G to C, I to IV in G. The refrain Am to D is ii to V, pulling home. Bm to C is iii to IV. F is the flat VII, borrowed from G Mixolydian.'],
+['10. Improvise bass lines',lines,'Land the root on beat 1, pass through chord tones, then use the last beat to step into the next root from a semitone away. Practice: loop G and C and never play the same bar twice.'],
+['11. Solo over changes',solo,'Aim for the 3rds and 7ths when the chord changes. G major pentatonic works over G and C. Practice: sing a short phrase, play it, then answer it.'],
+['12. Read bass clef',()=>read(0),'Lines from the bottom: G B D F A. Spaces: A C E G.'],
+['13. Read treble clef',()=>read(1),'Lines from the bottom: E G B D F. Spaces spell F A C E.'],
+['14. Read melody lines',()=>melody(),'Check the key signature first. One sharp (F♯) here means G major. One flat (B♭) means F major. It applies to every F or B.'],
+['15. Transpose melodies',transpose,'Move every note by the same interval. A B♭ instrument, such as tenor sax, reads a tone above concert pitch. An E♭ alto sax reads a major 6th above. Bass guitar sounds an octave below what is written.'],
+['16. Read rhythms',rhythm,'Count 4/4 as 1 & 2 & 3 & 4 &. A quarter note lasts one beat, a half note two, and beamed eighths split a beat. A dot adds half again. Rests are counted but not played. Tap your foot on the numbers.']];
+function bar(){const C={q:[['n',2]],ee:[['n',1],['n',1]],r:[['r',2]],h:[['n',4]],re:[['r',1],['n',1]],dq:[['n',3],['n',1]]},len={q:1,ee:1,r:1,h:2,re:1,dq:2};let beat=0,p=0;const ev=[];while(beat<4){const k=R(Object.keys(C).filter(k=>len[k]===1||beat%2===0));C[k].forEach(([t,d],i)=>{ev.push({t,d,p,beam:k==='ee'&&i===0});p+=d});beat+=len[k]}
+const on=ev.filter(e=>e.t==='n');return on.length<2?bar():{ev,count:on.map(e=>(Math.floor(e.p/2)+1)+(e.p%2?'&':'')).join(', ')}}
+function rhythmStaff(ev){let s='<svg viewBox="0 0 300 100" width="100%" role="img" aria-label="One bar of rhythm in 4/4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 70H295M292 46V94"/><g font-size="24" font-weight="700" fill="currentColor" stroke="none"><text x="10" y="68">4</text><text x="10" y="92">4</text></g>';
+ev.forEach((e,i)=>{const x=46+e.p*31;
+if(e.t==='r'){s+=e.d===2?`<path stroke-width="3" d="M${x-3} 48l8 11-7 9 8 10q-11-3-6 8"/>`:`<circle cx="${x-3}" cy="62" r="3.5" fill="currentColor"/><path d="M${x-3} 65q7 2 11-5L${x} 84"/>`;return}
+s+=`<ellipse cx="${x}" cy="70" rx="7" ry="5.5" fill="${e.d===4?'none':'currentColor'}"/><path d="M${x+6} 70V32"/>`;
+if(e.d===3)s+=`<circle cx="${x+14}" cy="66" r="2.5" fill="currentColor"/>`;
+if(e.beam)s+=`<path stroke-width="6" d="M${x+6} 34h31"/>`;
+else if(e.d===1&&!(i&&ev[i-1].beam))s+=`<path stroke-width="2.5" d="M${x+6} 32q14 10 7 24"/>`});return s+'</svg>'}
+function rhythm(){const b=bar(),ear=Math.random()<.3,w=new Set();while(w.size<3){const c=bar().count;if(c!==b.count)w.add(c)}
+if(Math.random()<.35){const i=Math.random()*b.ev.length|0,e=b.ev[i],nth=['first','second','third','fourth','fifth','sixth','seventh','eighth'][i],a={1:'half a beat',2:'1 beat',3:'1½ beats',4:'2 beats'}[e.d];return{q:`How long does the ${nth} symbol after the 4/4 last?`,svg:rhythmStaff(b.ev),a,o:['half a beat','1 beat','1½ beats','2 beats'],why:'Open head: 2 beats. Filled head: 1. Flag or beam: half. A dot adds half again. Rests work the same way.'}}
+const beat=(n,d)=>Object.assign(n,{d}),snd=[0,1,2,3].map(()=>beat([96],.6));for(let p=0;p<8;p++)snd.push(beat(b.ev.some(e=>e.t==='n'&&e.p===p)?[67]:[],.3));
+return{q:ear?'Listen. After four clicks, on which counts do the notes start?':'On which counts do the notes start?',svg:ear?'':rhythmStaff(b.ev),a:b.count,o:four(b.count,[...w]),snd,why:`Notes start on ${b.count}. Count it aloud, then clap it.`}}
+const pick=l=>{const [q,a,w,why]=R(l);return{q,a,o:four(a,[a,...w]),why}};
+function song(){if(Math.random()<.3){const p=R([['G to C (verse)','G','C'],['Am to D (refrain)','A','D'],['Bm to C (lift)','B','C']]),m={G:['G','major'],C:['C','major'],A:['A','minor'],D:['D','major'],B:['B','minor']};return{q:'Listen. Which change from A Space Between is this?',snd:[midi(...m[p[1]]),midi(...m[p[2]])],a:p[0],o:['G to C (verse)','Am to D (refrain)','Bm to C (lift)'],why:'Follow the bass note.'}}
+return pick([['A Space Between is in G. The verse moves G to C. In numerals?','I – IV',['I – V','ii – V','IV – I'],'G is home, C is four steps up.'],['The refrain of A Space Between is Am to D. In G that is?','ii – V',['I – IV','iii – vi','vi – ii'],'The same move that drives jazz tunes.'],['Which chord in A Space Between is borrowed from outside G major?','F',['Am','Bm','C'],'G major has F♯, so F is the flat VII.'],['Which notes are in the Am chord?','A C E',['A C♯ E','A B E','A D E'],'Root, flat 3rd, 5th.'],['Which notes are in the D chord?','D F♯ A',['D F A','D G A','D F♯ A♯'],'F♯ is the 3rd.']])}
+const RT='C D E F G A B♭ E♭'.split(' '),NT='C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
+function approach(){const t=R(RT),up=Math.random()<.5,a=up?spell(t,2,1):spell(t,7,11);return{q:`Which note approaches ${t} from a semitone ${up?'above':'below'}?`,a,o:four(a,[spell(t,2,1),spell(t,7,11),spell(t,2,2),spell(t,7,10)]),why:`${a} to ${t}. Put it on the last beat before the change.`}}
+function tones(){const k=R(RT),t=R(['7','maj7','m7']),n=chordNotes(k,t),a=n[1]+' and '+n[3];return{q:`What are the 3rd and 7th of ${k}${t}?`,a,o:four(a,['7','maj7','m7'].map(x=>chordNotes(k,x)).map(x=>x[1]+' and '+x[3]).concat(n[0]+' and '+n[2])),why:`${k}${t} is ${n.join(' ')}.`}}
+function lines(){return Math.random()<.7?approach():pick([['G to C. Which last beat steps up into C from a semitone below?','B',['A','D','F♯'],'B leads to C.'],['Am to D. Which note approaches D from a semitone below?','C♯',['C','E','B'],'A chromatic note on a weak beat adds pull.'],['D back to Am. Which note approaches A from a semitone above?','B♭',['B','G','C'],'Approaching from above works too.'],['Over Bm, which note is the 3rd?','D',['D♯','C♯','E'],'B D F♯.'],['C to G. Which note leads up into G from a semitone below?','F♯',['F','E','A'],'F♯ to G.']])}
+function solo(){return Math.random()<.7?tones():pick([['G moves to C. Which note of G sits a semitone below C?','B',['G','D','A'],'Play B over G and resolve up to C.'],['What are the 3rd and 7th of D7?','F♯ and C',['F and C','A and C','F♯ and C♯'],'These guide tones define the chord.'],['Which scale works over both G and C?','G major pentatonic',['G minor pentatonic','G Lydian','C minor pentatonic'],'G A B D E.'],['When G moves to an F chord, which note should replace F♯?','F',['G♯','C♯','D♯'],'Follow the chord.'],['Over Am to D, which mode on A fits?','A Dorian',['A Aeolian','A Phrygian','A Lydian'],'It has the F♯ that D needs.']])}
+function note(c,s,key){const i=(c?30:18)+s,l=L7[i%7],acc=key==='G'&&l==='F'?1:key==='F'&&l==='B'?-1:0;return{name:l+(acc>0?'♯':acc<0?'♭':''),m:12*(Math.floor(i/7)+1)+ST[i%7]+acc}}
+function staff(c,steps,key){let s='<svg viewBox="0 0 300 140" width="100%" role="img" aria-label="Music staff" fill="none" stroke="currentColor" stroke-width="1.5">';for(let y=36;y<=100;y+=16)s+=`<path d="M5 ${y}H295"/>`;
+s+=c?'<path stroke-width="2.5" d="M32 108C40 122 46 100 41 90L30 30C28 14 44 10 42 26C40 44 14 56 14 80C14 102 48 106 48 88C48 74 24 72 26 88"/>':'<path stroke-width="2.5" d="M17 52C18 36 46 34 44 56C43 74 30 86 14 94"/><circle cx="20" cy="52" r="4"/><circle cx="52" cy="45" r="1.5"/><circle cx="52" cy="59" r="1.5"/>';
+if(key==='G'||key==='F'){const p=key==='G'?(c?8:6):(c?4:2);s+=`<text x="62" y="${106-p*8}" font-size="22" fill="currentColor" stroke="none">${key==='G'?'♯':'♭'}</text>`}
+steps.forEach((n,i)=>{const x=110+i*48,y=100-n*8;for(let k=-2;k>=n;k-=2)s+=`<path d="M${x-13} ${100-k*8}h26"/>`;for(let k=10;k<=n;k+=2)s+=`<path d="M${x-13} ${100-k*8}h26"/>`;s+=`<ellipse cx="${x}" cy="${y}" rx="9" ry="7" fill="currentColor"/><path d="M${n<4?x+9:x-9} ${y}v${n<4?-40:40}"/>`});return s+'</svg>'}
+function read(c){const s=(Math.random()*13|0)-2,n=note(c,s);return{q:`${c?'Treble':'Bass'} clef. Name this note.`,svg:staff(c,[s]),a:n.name,o:four(n.name,[...L7]),snd:[[n.m]],why:'Find the nearest line you know and count from there.'}}
+function melody(){const c=Math.random()<.7?1:0,key=R(['C','G','F']),st=[0,0,0,0].map(()=>Math.random()*9|0),ns=st.map(s=>note(c,s,key)),a=ns.map(n=>n.name).join(' ');const wrong=[1,-1,2].map(d=>st.map(s=>note(c,s+d,key).name).join(' '));return{q:'Read the melody. Which notes are these?',svg:staff(c,st,key),a,o:four(a,wrong),snd:ns.map(n=>[n.m]),why:`${c?'Treble':'Bass'} clef, key of ${key}.`}}
+function transpose(){const T=R([['up to the key of C',4,5,'G'],['up to the key of D',5,7,'G'],['up to the key of G',2,2,'F'],['for tenor sax (B♭)',2,2,'C'],['for alto sax (E♭)',6,9,'C']]),key=T[3],st=[0,0,0].map(()=>Math.random()*9|0),ns=st.map(s=>note(1,s,key)),move=(d,h)=>ns.map(n=>spell(n.name,d,h)).join(' '),a=move(T[1],T[2]);return{q:`This is in ${key}. Transpose it ${T[0]}.`,svg:staff(1,st,key),a,o:four(a,[move(T[1]+1,T[2]+2),move(T[1]-1,T[2]-2),ns.map(n=>n.name).join(' ')]),snd:ns.map(n=>[n.m]),why:`Original: ${ns.map(n=>n.name).join(' ')}. Every note moves by the same interval.`}}
+function onBass(){const [cyc,keys]=R([['fourths','C F B♭ E♭ A♭ D♭ F♯ B E A D G'],['fifths','C G D A E B F♯ D♭ A♭ E♭ B♭ F']]),K=keys.split(' '),at=Math.random()*12|0,order=K.slice(at).concat(K.slice(0,at));
+const [name,f]=R([['Major pentatonic climb','1 2 3 5 6 5 3 2'],['Boogie line','1 3 5 6 ♭7 6 5 3'],['Minor groove','1 ♭3 4 5 ♭7 5 4 ♭3'],['Octave bounce','1 5 8 5 ♭7 5 8 5'],['Major 7th arpeggio','1 3 5 7 8 7 5 3'],['Minor 7th arpeggio','1 ♭3 5 ♭7 8 ♭7 5 ♭3']]);
+const T={1:[1,0],2:[2,2],'♭3':[3,3],3:[3,4],4:[4,5],5:[5,7],6:[6,9],'♭7':[7,10],7:[7,11],8:[1,12]},d=f.split(' '),b=36+val(order[0]);
+return{task:true,q:`${name}: ${d.join(' ')}. Play it through the cycle of ${cyc}, starting in ${order[0]}.`,order:order.join(' → '),snd:d.map(x=>Object.assign([b+T[x][1],b+T[x][1]+12],{d:.35})),notes:order.map(k=>k+': '+d.map(x=>spell(k,...T[x])).join(' ')).join('\n')}}
+S.push(['17. On your bass',onBass,'The numbers are scale degrees: 1 is the root of each key, 8 is the octave. Keep the same fingering shape and move it. Try it from memory first, slowly, with a steady pulse. Mark yourself honestly: all 12 keys without stopping counts as nailed.']);
+function task(){const p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent='Grab your bass.';const c=cur;$('hear').append(p);
+btn('hear',c.b1?'▶ Hear it':'▶ Hear it in the first key',()=>play(cur.snd),'play');
+btn('opts',c.b1||'Show the key order',()=>p.textContent=c.t1||c.order);btn('opts',c.b2||'Show all the notes',()=>p.textContent=c.t2||c.notes);
+const mark=good=>{if(done)return;done=true;record(good);$('why').textContent=good?c.good||'Nice. Next time, push the tempo.':'Slow it down and loop the change that tripped you.';btn('next','Next challenge',ask,'play');$('next').scrollIntoView({block:'nearest'})};
+btn('opts',c.yes||'Nailed all 12 keys',()=>mark(true));btn('opts','Not yet',()=>mark(false))}
+const CY='C G D A E B F♯ D♭ A♭ E♭ B♭ F'.split(' '),MN='A E B F♯ C♯ G♯ D♯ B♭ F C G D'.split(' ');
+function circle(hide){let s='<svg viewBox="0 0 300 300" width="100%" role="img" aria-label="Cycle of fifths diagram" fill="currentColor" text-anchor="middle" font-weight="700"><circle cx="150" cy="150" r="112" fill="none" stroke="var(--acc)" stroke-width="3"/>';
+CY.forEach((k,i)=>{const a=(i*30-90)*Math.PI/180,x=r=>150+r*Math.cos(a),y=r=>150+r*Math.sin(a);
+s+=`<circle cx="${x(112)}" cy="${y(112)}" r="23" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><text x="${x(112)}" y="${y(112)+7}" font-size="20">${i===hide?'?':k}</text>`;
+if(i!==hide)s+=`<text x="${x(68)}" y="${y(68)+5}" font-size="13">${MN[i]}m</text>`});
+return s+'<text x="150" y="147" font-size="13">right: up a 5th</text><text x="150" y="167" font-size="13">left: up a 4th</text></svg>'}
+function cycle(){const i=Math.random()*12|0,k=CY[i],at=n=>CY[(i+n+12)%12],sig=j=>j===0?'none':j<7?j+(j>1?' sharps':' sharp'):12-j+(j<11?' flats':' flat'),t=Math.random()*6|0;
+const Q=(q,a,pool,why,extra)=>Object.assign({q,a,o:four(a,pool),why,after:true},extra);
+if(t===0)return Q('Which key is missing from the circle?',k,CY,`${k} sits a 5th above ${at(-1)}.`,{svg:circle(i)});
+if(t===1)return Q(`Going round in fifths, what comes after ${k}?`,at(1),CY,`${at(1)} is a 5th above ${k}. It is the V chord in ${k}.`);
+if(t===2)return Q(`Going round in fourths, what comes after ${k}?`,at(-1),CY,`${at(-1)} is a 4th above ${k}. It is the IV chord in ${k}.`);
+if(t===3)return Q(`How many sharps or flats are in ${k} major?`,sig(i),CY.map((x,j)=>sig(j)),'Each step right from C adds a sharp. Each step left adds a flat.');
+if(t===4)return Q(`What is the relative minor of ${k} major?`,MN[i]+' minor',MN.map(m=>m+' minor'),'It starts on the 6th note and shares the same key signature.');
+return Q(`In ${k}, which three major chords are I, IV and V?`,[k,at(-1),at(1)].join(' '),[1,2,3,5].map(n=>[k,at(-n-1),at(n+1)].join(' ')),'IV is the neighbour on the left, V the neighbour on the right.')}
+S.push(['18. Cycle of fifths',cycle,'The circle lays out all 12 keys. Move right and you go up a 5th and gain a sharp. Move left and you go up a 4th and gain a flat. On bass, the next key in fourths is the same fret on the next higher string. Neighbours of any key are its IV and V. The inner ring shows each relative minor. Jazz tunes like Autumn Leaves move leftwards round it.']);
+const PR=[['Pop loop','I V vi IV','Let It Be'],['Fifties loop','I vi IV V','Stand By Me'],['Three-chord rock','I IV V IV','Wild Thing and many garage songs'],['Jazz turnaround','ii V I I','Autumn Leaves opens with ii V I'],['Minor-start pop','vi IV I V','a very common chorus loop'],['12-bar blues','I I I I IV IV I I V IV I V','rock and roll and blues standards']];
+const DG={I:0,ii:1,iii:2,IV:3,V:4,vi:5};
+const tri=(k,n,d)=>{const j=DG[n],b=48+val(k)+ST[j];return Object.assign([b-12,...([1,2,5].includes(j)?[0,3,7]:[0,4,7]).map(x=>b+x)],{d})};
+const chordName=(k,n)=>spell(k,DG[n]+1,ST[DG[n]])+([1,2,5].includes(DG[n])?'m':'');
+function playProg(){const [name,f,eg]=R(PR),k=R(['C','G','D','A','F','B♭']),c=f.split(' ');
+return{task:true,q:`${name} in ${k}: ${c.join(' ')}. Play it on your bass, one bar per chord, three times through.`,snd:c.map(n=>tri(k,n,.7)),b1:'Show the root notes',t1:c.map(n=>spell(k,DG[n]+1,ST[DG[n]])).join(' | '),b2:'Show the chords',t2:c.map(n=>chordName(k,n)).join(' | ')+`\nFound in: ${eg}.`,yes:'Played it cleanly',good:'Nice. Now sing over it, or try it in another key.'}}
+S.push(['19. Play common progressions',playProg,'Numerals are steps of the key, so one shape works everywhere. From the root on the E string: IV is the same fret on the A string, and V is two frets above IV. Play roots first, then add 5ths and approach notes. Count four beats a bar.']);
+function form(){const k=R(['C','G','D','F','A']),show=p=>p.split(' ').map(n=>chordName(k,n)).join(' ')+' ('+p+')',play4=p=>p.split(' ').map(n=>tri(k,n,.65));
+const out=[[2,1],[5,6],[6,8]].map(([d,h])=>spell(k,d,h)),odd=[[out[0],out[1],out[0],out[2]].join(' '),[out[1],out[2],out[0],out[1]].join(' ')];
+const [verse,part,good,same,why]=R([
+['I vi ii V','chorus','I V vi IV','I vi ii V','The verse ends on V, which pulls home. A chorus that lands on I feels like arriving.'],
+['vi IV vi V','chorus','I V vi IV','vi IV vi V','A minor-sounding verse often lifts into a chorus that starts on the major home chord.'],
+['I V I V','chorus','IV I V I','I V I V','The verse has leaned on I and V, so starting the chorus on IV sounds bigger and fresh.'],
+['I IV I IV','bridge','vi IV ii V','I IV I IV','A bridge usually starts away from I and IV patterns, often on vi, then ends on V to lead back.'],
+['I V vi IV','bridge','ii iii IV V','I V vi IV','Starting on a minor chord and climbing to V builds tension before the last chorus.'],
+['I I IV IV','pre-chorus','ii ii IV V','I I IV IV','A pre-chorus builds towards V so that the chorus can resolve to I.']]);
+const a=show(good);
+return{q:`Listen. The verse in ${k} is ${show(verse)}. Which is the most likely ${part}?`,snd:play4(verse),full:play4(verse+' '+verse+' '+good),a,o:four(a,[show(same),show('iii ii iii ii'),show('V iii V iii')]),why:why+' Songwriters do break these habits.'}}
+S.push(['20. Where could the song go?',form,'Think about contrast and pull. V wants to go home to I. A chorus usually arrives on I, or lifts from IV. A bridge goes somewhere new, often vi, ii or IV, and ends on V to get back. A pre-chorus builds to V. Before answering, sing where you think it should go.']);
+const WC={I:[1,0,0],ii:[2,2,1],iii:[3,4,1],IV:[4,5,0],V:[5,7,0],vi:[6,9,1],iv:[4,5,1],'♭VII':[7,10,0],II:[2,2,0],III:[3,4,0]};
+const NEXT={I:['IV','V','vi','iii'],ii:['V','IV'],iii:['vi','IV'],IV:['I','V','ii','iv'],V:['I','vi','IV'],vi:['IV','ii','V'],iv:['I'],'♭VII':['IV','I'],II:['V','IV'],III:['vi','IV']};
+const DARE=['Start on a chord that is not I.','Use one borrowed chord: iv or ♭VII.','Make a verse that ends on V, feeling unfinished.','Write with only three chords, but never start a bar pair the same way twice.','Hold one chord for two bars, then move twice as fast.','Write a bridge that avoids I until the very end.','Sing a melody first, then pick chords that sit under it.','Try II instead of ii for a brighter lift into V.','Try III before vi for a dramatic pull.'];
+function writer(){return{write:true,q:'Write your own progression. Tap chords to add bars.'}}
+function writeUI(){D.song=D.song||{k:'G',c:[],d:R(DARE)};const w=D.song,el=(tag,box,text)=>{const e=document.createElement(tag);e.textContent=text||'';$(box).append(e);return e};
+const dare=el('p','hear'),key=el('select','hear'),line=el('p','hear'),tip=el('p','hear');line.style.cssText='font-weight:700;font-size:1.2rem';key.setAttribute('aria-label','Key');
+['C','G','D','A','E','F','B♭','E♭'].forEach(k=>key.add(new Option('Key of '+k,k)));
+const name=n=>{const [d,h,m]=WC[n];return spell(w.k,d,h)+(m?'m':'')};
+const sound=n=>{const [,h,m]=WC[n],b=48+val(w.k)+h;return Object.assign([b-12,b,b+(m?3:4),b+7],{d:.8})};
+const show=()=>{save();key.value=w.k;dare.textContent='Challenge: '+w.d;line.textContent=w.c.length?w.c.map(name).join(' | '):'No chords yet';const last=w.c[w.c.length-1];tip.textContent=w.c.length?w.c.join(' ')+'. After '+last+', try '+NEXT[last].join(', ')+', or break the habit.':'Plain chords are I to vi. The last four add colour.'};
+key.onchange=()=>{w.k=key.value;show()};
+const grid=el('div','opts');grid.style.cssText='display:grid;grid-template-columns:repeat(5,1fr);gap:6px';
+Object.keys(WC).forEach(n=>{const b=el('button','opts',n);b.style.cssText='padding:12px 0;border-left-width:1px';grid.append(b);b.onclick=()=>{if(w.c.length<16){w.c.push(n);play([sound(n)]);show()}}});
+btn('opts','▶ Play my progression',()=>{if(w.c.length)play(w.c.map(sound))},'play');
+btn('opts','Surprise me with a swap',()=>{if(!w.c.length){w.c=R([['I','V','vi','IV'],['vi','IV','I','V'],['I','vi','IV','V']]).slice()}else{const i=Math.random()*w.c.length|0;w.c[i]=R(Object.keys(WC).filter(n=>n!==w.c[i]))}show()});
+btn('opts','Undo last chord',()=>{w.c.pop();show()});btn('opts','Clear',()=>{w.c=[];show()});
+btn('opts','New challenge',()=>{w.d=R(DARE.filter(x=>x!==w.d));show()});show()}
+S.push(['21. Write your own',writer,'Start with four bars you like, then change one chord. Contrast sections: if the verse starts on I, start the chorus on IV or vi. Borrowed chords (iv, ♭VII) add colour. Play the roots on your bass while you sing, and trust your ear over the rules.']);
+const SC=[0,2,4,5,7,9,11,12];
+const IDEAS=['Use only notes 1, 2, 3, 5 and 6.','Put a chord note on beat 1 of every bar.','Write a two-beat idea, then repeat it in each bar.','Leave a rest at the end of bars 2 and 4.','Move mostly by step, with one big leap.','Make bar 2 ask a question and bar 4 answer it. End on 1.','Save your highest note for bar 3.','Start on beat 2 instead of beat 1.'];
+function tune(){return{melody:true,q:'Write a 4-bar melody. Tap one note or rest for each beat.'}}
+function tuneUI(){const own=((D.song||{}).c||[]).slice(0,4);
+D.mel=D.mel||{k:(D.song||{}).k||'G',p:'I V vi IV',n:[],d:R(IDEAS)};const m=D.mel,el=(tag,box,text)=>{const e=document.createElement(tag);e.textContent=text||'';$(box).append(e);return e};
+const idea=el('p','hear'),key=el('select','hear'),prog=el('select','hear'),bars=el('div','hear'),tip=el('p','hear');key.setAttribute('aria-label','Key');prog.setAttribute('aria-label','Chords under the melody');
+['C','G','D','A','E','F','B♭','E♭'].forEach(k=>key.add(new Option('Key of '+k,k)));
+const P=['I V vi IV','I vi IV V','vi IV I V','I IV V I'];if(own.length)P.unshift(own.join(' '));if(!P.includes(m.p))P.push(m.p);P.forEach(p=>prog.add(new Option('Chords: '+p,p)));
+const chord=b=>{const c=m.p.split(' ');return c[b%c.length]},tones=b=>{const [,h,mi]=WC[chord(b)];return[h,h+(mi?3:4),h+7].map(x=>x%12)};
+const label=(x)=>x===null?'–':spell(m.k,x+1,SC[x]%12);
+const note=x=>(val(m.k)<5?72:60)+val(m.k)+SC[x];
+const step=(x,i)=>{const b=Math.floor(i/4),[,h,mi]=WC[chord(b)],c=48+val(m.k)+h,out=x===null?[]:[note(x)];if(i%2===0)out.push(c-12,c,c+(mi?3:4),c+7);return Object.assign(out,{d:.45})};
+const grid=el('div','opts'),keys=[];grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px';
+const show=()=>{save();key.value=m.k;prog.value=m.p;idea.textContent='Idea: '+m.d;bars.textContent='';
+for(let b=0;b<4;b++){const [d,h,mi]=WC[chord(b)],line=document.createElement('p');line.style.margin='4px 0';line.textContent=`Bar ${b+1} (${spell(m.k,d,h)}${mi?'m':''}):  `+[0,1,2,3].map(j=>b*4+j<m.n.length?label(m.n[b*4+j]):'·').join('   ');bars.append(line)}
+const bar=Math.min(3,Math.floor(m.n.length/4)),t=tones(bar);keys.forEach((k,x)=>{k.textContent=(x+1)+' '+label(x);const on=t.includes((SC[x]+0)%12);k.style.background=on?'var(--acc)':'';k.style.color=on?'#fff':''});
+tip.textContent=m.n.length>=16?'Four bars done. Play it, then sing it without the chords.':`Bar ${bar+1}: the coloured notes belong to the chord and sound settled.`};
+const add=x=>{if(m.n.length<16){m.n.push(x);if(x!==null)play([Object.assign([note(x)],{d:.45})]);show()}};
+for(let x=0;x<8;x++){const b=el('button','opts');b.style.borderLeftWidth='1px';grid.append(b);keys.push(b);b.onclick=()=>add(x)}
+const rest=el('button','opts','Rest');rest.style.borderLeftWidth='1px';grid.append(rest);rest.onclick=()=>add(null);
+key.onchange=()=>{m.k=key.value;show()};prog.onchange=()=>{m.p=prog.value;show()};
+btn('opts','▶ Play melody and chords',()=>{if(m.n.length)play(m.n.map(step))},'play');
+btn('opts','Give me a starting idea',()=>{const t=tones(0),c=[0,1,2,3,4,5,6].filter(x=>t.includes(SC[x]%12)),a=R(c);m.n=[a,Math.min(7,a+1),R(c),null];show()});
+btn('opts','Undo last beat',()=>{m.n.pop();show()});btn('opts','Clear',()=>{m.n=[];show()});
+btn('opts','New idea',()=>{m.d=R(IDEAS.filter(x=>x!==m.d));show()});show()}
+S.push(['22. Write a melody',tune,'Start with a short idea you can sing. Repeat it, then change the ending. Put chord notes on the strong beats (1 and 3) and pass through other notes in between. Leave space to breathe. A chorus often sits higher than the verse.']);
+S.forEach((s,i)=>s.id=i);
+S.splice(0,S.length,...[11,15,0,1,17,12,13,2,3,4,5,18,19,20,21,16,7,14,6,9,10,8].map(i=>S[i]));
+S.forEach((s,i)=>s[0]=s[0].replace(/^\d+/,i+1));
+const stage=()=>S.find(s=>s.id===D.lv)||S[0];
+let D={lv:11,h:{}},cur,done,ac,live=[];
+try{Object.assign(D,JSON.parse(localStorage.getItem('theoryhunt')||'{}'))}catch(e){}
+const save=()=>{badges();try{localStorage.setItem('theoryhunt',JSON.stringify(D))}catch(e){}};
+const passed=i=>!!(D.s||{})[i]||(D.h[i]||[]).filter(Boolean).length>=8;
+const record=good=>{D.h[D.lv]=[...(D.h[D.lv]||[]),good].slice(-10);if(passed(D.lv))D.s=Object.assign({},D.s,{[D.lv]:true});save();head();award(good)};
+function play(seq){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();live.forEach(o=>{try{o.stop()}catch(e){}});live=[];let at=ac.currentTime+.05;seq.forEach(c=>{const t=at,d=c.d||.9;at+=d;c.forEach(n=>(n<52?[[n,.14],[n+12,.11]]:[[n,.18]]).forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();live.push(o);o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}))})}
+function btn(box,text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls||'';b.onclick=()=>fn(b);$(box).append(b);return b}
+const LOOK={11:['paper','#1f5fa8','#e0a100'],15:['poster','#b3303f','#ffb300'],0:['blue','#2b50b8','#00a0a0'],1:['neon','#a3258f','#5df2e4'],17:['vinyl','#6a35b0','#ff8a3d'],12:['paper','#8a4b14','#d9566a'],13:['sunset','#a83a24','#ffb02e'],2:['blue','#00695f','#8bbf2a'],3:['neon','#2f56d0','#ff8ad8'],4:['chalk','#2e7d5b','#ffe27a'],5:['vinyl','#a01f5c','#f2a03d'],18:['poster','#1e6b3a','#f4c430'],19:['sunset','#8a2f86','#ff9166'],20:['paper','#6b3fa0','#2fa39a'],21:['chalk','#9c4a7c','#ffb3c7'],16:['poster','#0f5c85','#ff7a45'],7:['neon','#1b7a4a','#c8ff5a'],14:['blue','#9a3f12','#2b7fd0'],6:['chalk','#33689c','#9be0ff'],9:['vinyl','#0b6470','#f25f5c'],10:['neon','#b53412','#ffd23f'],8:['sunset','#2c4a9e','#ff7eb0']};
+let shown=-1;
+function look(i){const [c,a,b]=LOOK[i],e=document.documentElement;['paper','poster','blue','neon','vinyl','sunset','chalk'].forEach(x=>e.classList.toggle(x,x===c));e.style.setProperty('--acc',a);e.style.setProperty('--acc2',b);
+if(shown!==i){const m=document.querySelector('main');m.classList.remove('in0','in1','in2','shake');void m.offsetWidth;m.classList.add('in'+Math.floor(Math.random()*3));shown=i}}
+function head(){const h=D.h[D.lv]||[];$('lv').innerHTML=S.map(s=>`<option value="${s.id}">${s[0]}${passed(s.id)?' ★':''}</option>`).join('');$('lv').value=D.lv;
+const i=D.lv;look(i);
+if(i===20||i===21){$('score').textContent='No score here. Experiment.';return}$('score').innerHTML='<div class="dots" aria-hidden="true">'+Array.from({length:10},(_,j)=>`<i class="${h[j]===undefined?'':h[j]?'y':'n'}"></i>`).join('')+'</div>'+(passed(i)?'★ Stage passed. Try the next one.':(h.length?`Last ${h.length} answer${h.length===1?'':'s'}: ${h.filter(Boolean).length} right. `:'')+'Get 8 of 10 to earn a star.')}
+function ask(){window.scrollTo(0,0);gigNext();head();done=false;cur=stage()[1]();cur.t=Date.now();cur.ev=!G&&!cur.task&&!cur.write&&!cur.melody&&Math.random()<.12?{t:'✨ Golden question: double XP',x:2}:null;if((G&&G.ev)||cur.ev)$('banner').textContent=((G&&G.ev)||cur.ev).t;hud();$('lesson').textContent=stage()[2];if(D.lv===17)$('lesson').insertAdjacentHTML('beforeend',circle());$('q').textContent=cur.q;['hear','opts','why','next'].forEach(i=>$(i).textContent='');if(cur.svg)$('hear').innerHTML=cur.svg;if(cur.task){task();return}if(cur.write){writeUI();return}if(cur.melody){tuneUI();return}
+const listen=cur.q.includes('hear')||cur.q.startsWith('Listen');if(listen)btn('hear','▶ Play',()=>play(cur.snd),'play');
+cur.o.forEach(o=>btn('opts',o,b=>{if(done)return;done=true;const good=o===cur.a;b.className=good?'ok':'no';[...$('opts').children].forEach(x=>{if(x.textContent===cur.a)x.className='ok'});
+record(good);$('why').textContent=(good?'Yes. ':`It’s ${cur.a}. `)+cur.why;if(cur.after)$('why').insertAdjacentHTML('beforeend',circle());if(!listen&&cur.snd)btn('next','Hear it',()=>play(cur.snd));if(cur.full)btn('next','▶ Hear the verse into the new section',()=>play(cur.full));btn('next',G&&(G.n>=10||G.strings<1)?'See how the gig went':'Next question',G&&(G.n>=10||G.strings<1)?gigEnd:ask,'play');$('next').scrollIntoView({block:'nearest'})}))}
+$('lv').onchange=e=>{G=null;D.lv=+e.target.value;save();ask()};
+var G=null;
+const RANKS=[[0,'Bedroom player'],[150,'Open-mic regular'],[500,'Pub band bassist'],[1200,'Session player'],[2500,'Festival headliner']];
+const BADGES=[['First star',()=>Object.keys(D.s||{}).length>0],['Five stars',()=>Object.keys(D.s||{}).length>=5],['On a roll: 5 in a row',g=>g.best>=5],['Unstoppable: 10 in a row',g=>g.best>=10],['Survived a gig',g=>g.gigs>0],['Flawless gig: no broken strings',g=>g.flawless>0],['Bass in hand: 3 playing tasks',g=>g.nail>=3],['Songwriter: 8 bars',()=>((D.song||{}).c||[]).length>=8],['Melody maker: 4 bars',()=>((D.mel||{}).n||[]).length>=16]];
+function game(){return D.g=D.g||{xp:0,combo:0,best:0,nail:0,gigs:0,flawless:0,high:0,got:[]}}
+function badges(){const g=game();BADGES.forEach(([n,test])=>{if(!g.got.includes(n)&&test(g)){g.got.push(n);$('banner').textContent='🏆 Trophy: '+n}});hud()}
+function hud(){const g=game();$('gig').textContent=G?'Leave the gig':'🎸 Play a gig: 10 surprise questions';let i=RANKS.filter(x=>g.xp>=x[0]).length-1;const lo=RANKS[i][0],hi=(RANKS[i+1]||[lo])[0];
+$('hud').innerHTML=`${RANKS[i][1]}: ${g.xp} XP${g.combo>1?` 🔥 ${g.combo} in a row`:''}<div class="xp"><i style="width:${hi>lo?(g.xp-lo)/(hi-lo)*100:100}%"></i></div>`+(G?`Song ${G.n+(done?0:1)} of 10. Strings: ${'🟢'.repeat(Math.max(0,G.strings))}${'✖️'.repeat(4-Math.max(0,G.strings))} Gig score ${G.score}`:'');
+$('shelf').innerHTML=BADGES.map(([n])=>`<p>${g.got.includes(n)?'🏆':'🔒'} ${n}</p>`).join('')+(g.high?`<p>Best gig: ${g.high}</p>`:'')}
+function fx(good){if(!good){const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');return}
+for(let i=0;i<7;i++){const e=document.createElement('span');e.className='fly';e.textContent=R(['♪','♫','♬','♩','★']);e.style.left=Math.random()*90+'%';e.style.animationDelay=i*.05+'s';document.body.append(e);setTimeout(()=>e.remove(),1600)}}
+function award(good){const g=game(),ev=(G&&G.ev)||cur.ev||{},task=cur.task;
+if(good){g.combo++;g.best=Math.max(g.best,g.combo);if(task)g.nail++;let p=(task?30:10)*Math.min(3,1+Math.floor(g.combo/3))*(ev.x||1);if(ev.fast&&Date.now()-cur.t<10000)p+=30;g.xp+=p;if(G)G.score+=p;$('banner').textContent=`+${p} XP`}
+else{g.combo=0;$('banner').textContent=task?'No points lost. Loop it and come back.':'Streak reset. Read why, then go again.'}
+if(G){G.n++;if(!good&&!ev.safe)G.strings-=ev.risk?2:1}
+fx(good);save()}
+const EVENTS=[{t:'⭐ Encore: double XP on this one',x:2},{t:'⏱ Quick change: right within 10 seconds earns +30',fast:1},{t:'🎚 Soundcheck: a miss breaks no strings',safe:1},{t:'🔦 Spotlight: triple XP, but a miss breaks two strings',x:3,risk:1},null,null];
+function gigNext(){$('banner').textContent='';if(!G)return;const ids=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19].filter(i=>i!==G.last);D.lv=G.last=R(ids);G.ev=R(EVENTS)}
+function gigStart(){G={n:0,strings:4,score:0,back:D.lv,last:-1};ask()}
+function gigEnd(){const g=game(),won=G.strings>0,score=G.score,n=G.n,str=G.strings;if(won){g.gigs++;if(str===4)g.flawless++}g.high=Math.max(g.high,score);D.lv=G.back;G=null;done=true;
+['hear','opts','why','next','lesson'].forEach(i=>$(i).textContent='');window.scrollTo(0,0);head();
+$('q').textContent=won?`${R(['The crowd wants more!','You packed the room.','Great set.'])} ${score} points with ${str} of 4 strings intact.`:`All four strings broke on song ${n}. ${score} points. Restring and go again.`;
+save();if(won)fx(true);btn('next','Play another gig',gigStart,'play');btn('next','Back to practice',ask)}
+$('gig').onclick=()=>{if(G){D.lv=G.back;G=null;ask()}else gigStart()};
+ask();
+</script>
+</body>
+</html>
