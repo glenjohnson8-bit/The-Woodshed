@@ -71,6 +71,7 @@ h1,#q{text-wrap:balance}
 .in0{animation:in0 .4s}.in1{animation:in1 .4s}.in2{animation:in2 .4s}@keyframes in0{from{transform:translateX(60px);opacity:0}}@keyframes in1{from{transform:scale(.85);opacity:0}}@keyframes in2{from{transform:rotate(-4deg) translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.in0,.in1,.in2{animation:none}.poster h1{transform:none}}
 /* feedback and credit */
+#about .cnt{font-size:.85rem;opacity:.85}
 #about{margin:22px 0 10px;padding:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;text-align:center;font:16px/1.45 system-ui,sans-serif}
 #about details{background:none;border:0;padding:0;margin:0}
 #about summary,#fbgo{display:inline-block;padding:12px 18px;border-radius:12px;background:#7a2413;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;list-style:none}
@@ -105,6 +106,7 @@ h1,#q{text-wrap:balance}
 <p id="fbm" role="status"></p>
 </details>
 <p class="by">Made by <a href="https://the-groove-workshop.com" target="_blank" rel="noopener">The Groove Workshop</a><br>Bass guitar lessons in Christchurch, NZ</p>
+<p class="cnt">Visits and button taps are counted anonymously. No cookies, no names.</p>
 </footer>
 </main>
 <script>
@@ -335,5 +337,21 @@ if(ok||!navigator.clipboard)say(ok);else navigator.clipboard.writeText(t.value).
 });
 })();
 </script>
+<script>
+/* anonymous counter (GoatCounter): visits, plus each kind of tap once per visit */
+window.goatcounter={path:'/the-woodshed'};
+(function(){
+const sent={},wait=[],go=n=>{try{window.goatcounter.count({path:'the-woodshed: '+n,title:n,event:true})}catch(e){}};
+const tell=n=>{if(sent[n])return;sent[n]=1;window.goatcounter.count?go(n):wait.push(n)};
+window.countReady=()=>wait.splice(0).forEach(go);
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,summary');if(!t)return;
+if(t.closest('#opts'))tell('answered a question');
+if(t.id==='gig')tell('started a gig');
+if(t.id==='fbgo')tell('tapped contact Glen');
+if(t.closest('.by'))tell('opened The Groove Workshop');
+},true);
+})();
+</script>
+<script data-goatcounter="https://the-groove-workshop.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="countReady()"></script>
 </body>
 </html>
