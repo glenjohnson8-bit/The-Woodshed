@@ -70,6 +70,16 @@ h1,#q{text-wrap:balance}
 #opts button.ok{background:#1d7a4c!important;border-color:#1d7a4c!important}#opts button.no{background:#b92f3c!important;border-color:#b92f3c!important}
 .in0{animation:in0 .4s}.in1{animation:in1 .4s}.in2{animation:in2 .4s}@keyframes in0{from{transform:translateX(60px);opacity:0}}@keyframes in1{from{transform:scale(.85);opacity:0}}@keyframes in2{from{transform:rotate(-4deg) translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.in0,.in1,.in2{animation:none}.poster h1{transform:none}}
+/* feedback and credit */
+#about{margin:22px 0 10px;padding:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;text-align:center;font:16px/1.45 system-ui,sans-serif}
+#about details{background:none;border:0;padding:0;margin:0}
+#about summary,#fbgo{display:inline-block;padding:12px 18px;border-radius:12px;background:#7a2413;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;list-style:none}
+#about summary::-webkit-details-marker{display:none}
+#about label{display:block;margin:14px 0 6px;text-align:left}
+#fbt{box-sizing:border-box;display:block;width:100%;min-height:15em;margin:0 0 12px;padding:10px;font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;resize:vertical}
+#about p{margin:12px 0 0}
+#about .by a{display:inline-block;padding:6px 0;font-weight:700;color:var(--ink)}
+#about a:focus-visible,#about summary:focus-visible,#fbt:focus-visible{outline:3px solid #edb32e;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -87,6 +97,15 @@ h1,#q{text-wrap:balance}
 <div id="next"></div>
 <div id="why" aria-live="polite"></div>
 <details><summary>Trophy shelf</summary><div id="shelf"></div></details>
+<footer id="about">
+<details id="fb"><summary>Tell Glen what you think</summary>
+<label for="fbt">Fill in as much as you like. The button copies it and opens Glen’s contact page, where you can paste it into a text or email.</label>
+<textarea id="fbt"></textarea>
+<a id="fbgo" href="https://the-groove-workshop.com/#book" target="_blank" rel="noopener">Copy it and contact Glen</a>
+<p id="fbm" role="status"></p>
+</details>
+<p class="by">Made by <a href="https://the-groove-workshop.com" target="_blank" rel="noopener">The Groove Workshop</a><br>Bass guitar lessons in Christchurch, NZ</p>
+</footer>
 </main>
 <script>
 const $=i=>document.getElementById(i),R=a=>a[Math.random()*a.length|0],mix=a=>a.sort(()=>Math.random()-.5);
@@ -298,6 +317,23 @@ $('q').textContent=won?`${R(['The crowd wants more!','You packed the room.','Gre
 save();if(won)fx(true);btn('next','Play another gig',gigStart,'play');btn('next','Back to practice',ask)}
 $('gig').onclick=()=>{if(G){D.lv=G.back;G=null;ask()}else gigStart()};
 ask();
+</script>
+<script>
+/* feedback box: nothing is sent from here, it only copies what the player wrote */
+(function(){
+const box=document.getElementById('fb'),t=document.getElementById('fbt'),m=document.getElementById('fbm');
+box.addEventListener('toggle',()=>{
+if(!box.open||t.value)return;
+const u=navigator.userAgent,d=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows computer':/Macintosh/.test(u)?'Mac':'';
+t.value='The Woodshed feedback\n\nWhere I got stuck:\n\n\nWould I open it again tomorrow, and why?\n\n\nAnything else:\n\n\nMy device: '+d+'\nStage I was on: '+document.getElementById('lv').selectedOptions[0].text;
+});
+document.getElementById('fbgo').addEventListener('click',()=>{
+t.focus();t.setSelectionRange(0,t.value.length);
+let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+const say=x=>m.textContent=x?'Copied. Paste it into your text or email.':'Couldn’t copy it. Select the text above and copy it yourself.';
+if(ok||!navigator.clipboard)say(ok);else navigator.clipboard.writeText(t.value).then(()=>say(true),()=>say(false));
+});
+})();
 </script>
 </body>
 </html>
